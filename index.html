@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jaringan Komputer dan Internet — Pembelajaran Interaktif</title>
+
+  <!-- Font: simple and modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#121316;                 /* very dark grey */
+      --panel:#1f2a36;              /* slightly lighter dark */
+      --accent:#6c8ba8;             /* pastel dark blue */
+      --accent-2:#94b3d1;           /* lighter pastel blue */
+      --muted:#9aa6b0;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      color-scheme: dark;
+    }
+
+    html,body{height:100%;}
+    html{
+      scroll-behavior:smooth; /* native smooth scrolling */
+    }
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 800px at 10% 20%, rgba(76,103,128,0.06), transparent 8%),
+        radial-gradient(900px 600px at 90% 80%, rgba(40,55,72,0.04), transparent 10%),
+        var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:36px;
+      box-sizing:border-box;
+    }
+
+    /* Layout */
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:start;
+    }
+
+    @media (max-width:980px){
+      .container{ grid-template-columns: 1fr; padding-bottom:72px;}
+    }
+
+    header.top {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: 0 6px 18px rgba(12,20,28,0.55), inset 0 -6px 16px rgba(255,255,255,0.03);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:rgba(255,255,255,0.95);
+      transform:translateZ(0);
+    }
+    h1{
+      font-size:18px;
+      margin:0;
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 6px 18px rgba(3,8,12,0.6);
+    }
+
+    /* Content */
+    .content{
+      position:relative;
+      overflow:hidden;
+    }
+
+    nav.toc{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    nav.toc a{
+      text-decoration:none;
+      color:var(--accent-2);
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.03);
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:13px;
+      transition:all .28s cubic-bezier(.2,.9,.25,1);
+    }
+    nav.toc a:hover{ transform:translateY(-4px); box-shadow:0 8px 18px rgba(16,24,34,0.45); }
+
+    section.lesson{
+      scroll-margin-top:28px;
+      padding:18px;
+      margin-bottom:18px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border:1px solid rgba(255,255,255,0.02);
+      transition: transform .45s cubic-bezier(.2,.9,.25,1), box-shadow .45s;
+      will-change:transform;
+    }
+    section.lesson:hover{
+      transform:translateY(-6px);
+      box-shadow:0 12px 28px rgba(3,8,12,0.7);
+    }
+
+    h2 {
+      margin:0 0 8px 0;
+      font-size:16px;
+      color:#eaf4ff;
+    }
+    .meta {
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .highlight {
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      color:var(--accent-2);
+      border:1px solid rgba(255,255,255,0.02);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    ul.points{ padding-left:20px; margin-top:8px; color:#cfe3f6; }
+    ul.points li{ margin-bottom:8px; }
+
+    /* Sidebar (quiz) */
+    .sidebar {
+      position:sticky;
+      top:36px;
+      align-self:start;
+    }
+    .quiz-score{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .score-badge{
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));
+      color:#071428;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:700;
+      box-shadow:0 8px 18px rgba(108,139,168,0.12);
+    }
+
+    .quiz{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .question{
+      background:var(--glass);
+      border-radius:12px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      transition: all .28s ease;
+    }
+    .question h3{ margin:0 0 8px 0; font-size:14px; color:#eaf4ff;}
+    .options{ display:flex; flex-direction:column; gap:8px;}
+    .option{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px;
+      border-radius:10px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.02);
+      background:transparent;
+      transition: all .22s cubic-bezier(.2,.9,.25,1);
+      user-select:none;
+    }
+    .option:hover{ transform:translateY(-4px); box-shadow:0 10px 20px rgba(3,8,12,0.5); }
+    .option input{ accent-color:var(--accent); transform:scale(1.05); }
+
+    .controls{
+      display:flex;
+      gap:8px;
+      margin-top:6px;
+      align-items:center;
+    }
+    button.btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#072033;
+      border:none;
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(16,24,34,0.6);
+      transition:transform .14s ease;
+    }
+    button.btn:active{ transform:translateY(2px); }
+
+    button.btn-ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      color:var(--muted);
+      padding:9px 12px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    .result{
+      margin-top:12px;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border:1px solid rgba(255,255,255,0.02);
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* subtle animated separators */
+    .sep{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.02), transparent);
+      margin:14px 0;
+      border-radius:6px;
+    }
+
+    footer.small{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* Smooth reveal animations */
+    .reveal{
+      opacity:0;
+      transform:translateY(14px) scale(.997);
+      transition:opacity .7s ease, transform .7s cubic-bezier(.2,.9,.25,1);
+      will-change:opacity,transform;
+    }
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    /* small helper */
+    .muted{ color:var(--muted); font-size:13px;}
+    a.source{ color:var(--accent-2); text-decoration:underline; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="card content" id="mainContent" aria-labelledby="mainTitle">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">IT</div>
+          <div>
+            <h1 id="mainTitle">Jaringan Komputer dan Internet</h1>
+            <p class="lead">Materi interaktif singkat — definisi, jenis, protokol, praktik, dan latihan.</p>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="highlight">Level: Pemula</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Navigasi Materi">
+        <a href="#definisi">Pengertian</a>
+        <a href="#jenis">Jenis Jaringan</a>
+        <a href="#topologi">Topologi</a>
+        <a href="#protokol">Protokol</a>
+        <a href="#keamanan">Keamanan</a>
+        <a href="#praktek">Praktik & Contoh</a>
+      </nav>
+
+      <section id="definisi" class="lesson reveal" tabindex="0" aria-labelledby="def-title">
+        <h2 id="def-title">Pengertian</h2>
+        <p class="muted">Apa itu jaringan komputer dan internet?</p>
+        <div class="sep" aria-hidden="true"></div>
+        <p>
+          Jaringan komputer adalah kumpulan dua atau lebih perangkat komputer yang saling terhubung untuk saling bertukar data dan sumber daya. Internet
+          adalah jaringan global yang menghubungkan jutaan jaringan lokal, regional, dan nasional sehingga pengguna dapat mengakses informasi, layanan,
+          dan berkomunikasi lintas lokasi.
+        </p>
+        <ul class="points">
+          <li>Tujuan: berbagi data, sumber daya (printer, file), komunikasi, dan layanan.</li>
+          <li>Komponen utama: perangkat keras (router, switch, kabel), perangkat lunak (protokol, server), dan media transmisi.</li>
+        </ul>
+      </section>
+
+      <section id="jenis" class="lesson reveal" tabindex="0" aria-labelledby="type-title">
+        <h2 id="type-title">Jenis Jaringan</h2>
+        <p class="muted">Berdasarkan skala dan topologi</p>
+        <div class="sep" aria-hidden="true"></div>
+        <ul class="points">
+          <li><strong>LAN (Local Area Network)</strong> — jaringan lokal (rumah, kantor kecil) dengan kecepatan tinggi pada area terbatas.</li>
+          <li><strong>WAN (Wide Area Network)</strong> — jaringan yang mencakup area luas, biasanya menghubungkan beberapa LAN.</li>
+          <li><strong>MAN (Metropolitan Area Network)</strong> — cakupan di skala kota atau kampus besar.</li>
+          <li><strong>PAN (Personal Area Network)</strong> — jaringan pribadi seperti koneksi bluetooth atau USB tethering.</li>
+        </ul>
+      </section>
+
+      <section id="topologi" class="lesson reveal" tabindex="0" aria-labelledby="topo-title">
+        <h2 id="topo-title">Topologi Jaringan (ringkas)</h2>
+        <p class="muted">Bagaimana perangkat terhubung</p>
+        <div class="sep" aria-hidden="true"></div>
+        <ul class="points">
+          <li><strong>Bus:</strong> Satu jalur utama, sederhana namun rentan pada kegagalan kabel utama.</li>
+          <li><strong>Star:</strong> Semua perangkat terhubung ke satu hub/switch — populer di LAN modern.</li>
+          <li><strong>Ring:</strong> Perangkat dihubungkan membentuk lingkaran, data melintas satu arah atau dua arah.</li>
+          <li><strong>Mesh:</strong> Koneksi banyak antar-node — tahan gangguan tetapi mahal.</li>
+        </ul>
+      </section>
+
+      <section id="protokol" class="lesson reveal" tabindex="0" aria-labelledby="proto-title">
+        <h2 id="proto-title">Protokol Jaringan</h2>
+        <p class="muted">Aturan komunikasi — yang paling penting</p>
+        <div class="sep" aria-hidden="true"></div>
+        <ul class="points">
+          <li><strong>TCP/IP:</strong> Kumpulan protokol dasar Internet (IP untuk pengalamatan, TCP untuk koneksi andal).</li>
+          <li><strong>HTTP/HTTPS:</strong> Transfer Hypertext (web); HTTPS menambahkan enkripsi TLS/SSL.</li>
+          <li><strong>FTP / SFTP:</strong> Transfer file (SFTP aman karena SSH).</li>
+          <li><strong>DNS:</strong> Penerjemah nama domain ke alamat IP.</li>
+          <li><strong>DHCP:</strong> Otomatisasi pemberian alamat IP pada perangkat.</li>
+        </ul>
+      </section>
+
+      <section id="keamanan" class="lesson reveal" tabindex="0" aria-labelledby="sec-title">
+        <h2 id="sec-title">Keamanan Jaringan</h2>
+        <p class="muted">Langkah-langkah dasar untuk aman</p>
+        <div class="sep" aria-hidden="true"></div>
+        <ul class="points">
+          <li>Gunakan enkripsi (HTTPS, VPN) saat mengakses jaringan publik.</li>
+          <li>Pasang firewall dan batasi akses masuk yang tidak perlu.</li>
+          <li>Perbarui perangkat lunak dan firmware secara berkala.</li>
+          <li>Gunakan autentikasi kuat (password kompleks, 2FA) dan segmentasi jaringan.</li>
+        </ul>
+      </section>
+
+      <section id="praktek" class="lesson reveal" tabindex="0" aria-labelledby="prak-title">
+        <h2 id="prak-title">Praktik & Contoh Singkat</h2>
+        <p class="muted">Langkah praktis yang mudah dicoba</p>
+        <div class="sep" aria-hidden="true"></div>
+        <ul class="points">
+          <li>Periksa alamat IP perangkatmu (ipconfig / ifconfig) untuk memahami pengalamatan.</li>
+          <li>Coba ping ke google.com untuk mengecek konektivitas: ping google.com</li>
+          <li>Gunakan traceroute (tracert/traceroute) untuk melihat jalur paket menuju tujuan.</li>
+          <li>Pelajari antarmuka router dasar: DHCP, Wireless, Port Forwarding (dengan hati-hati).</li>
+        </ul>
+        <p class="muted" style="margin-top:8px;">Sumber pembelajaran lanjutan: <a class="source" href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN Networking</a>, <a class="source" href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Cloudflare Learning</a>.</p>
+      </section>
+
+      <footer class="small">Dibuat interaktif untuk pembelajaran. Desain: biru pastel & gelap, animasi halus.</footer>
+    </main>
+
+    <aside class="sidebar card" aria-labelledby="quizTitle">
+      <div class="quiz-score">
+        <div>
+          <div id="quizTitle" style="font-weight:700">Latihan Soal</div>
+          <div class="muted" style="font-size:13px">Pilih jawaban dan klik 'Periksa'</div>
+        </div>
+        <div class="score-badge" id="scoreBadge" aria-live="polite">Skor: 0/5</div>
+      </div>
+
+      <div id="quizArea" class="quiz" role="application" aria-label="Kuis Pilihan Ganda">
+        <!-- Questions inserted by JS -->
+      </div>
+
+      <div class="controls">
+        <button id="checkBtn" class="btn" aria-controls="quizArea">Periksa</button>
+        <button id="resetBtn" class="btn-ghost" aria-controls="quizArea">Ulangi</button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite" hidden>
+        Hasil akan tampil di sini setelah menekan Periksa.
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Data soal: 5 soal multiple-choice (bahasa Indonesia)
+    const quizData = [
+      {
+        q: "Apa definisi dari 'Internet'?",
+        options: [
+          "Sekumpulan perangkat yang hanya berada di satu gedung",
+          "Jaringan global yang menghubungkan banyak jaringan di seluruh dunia",
+          "Perangkat lunak untuk mengedit gambar",
+          "Standar kabel listrik rumah"
+        ],
+        answer: 1
+      },
+      {
+        q: "Protokol manakah yang digunakan untuk transfer halaman web secara aman?",
+        options: ["FTP", "HTTP", "SMTP", "HTTPS"],
+        answer: 3
+      },
+      {
+        q: "Perangkat apa yang biasanya menghubungkan beberapa jaringan dan meneruskan paket antar jaringan?",
+        options: ["Switch", "Hub", "Router", "Modem analog"],
+        answer: 2
+      },
+      {
+        q: "Jenis jaringan apa yang biasanya digunakan di area rumah atau kantor kecil?",
+        options: ["LAN", "WAN", "MAN", "PAN"],
+        answer: 0
+      },
+      {
+        q: "Fungsi DNS adalah:",
+        options: [
+          "Mengirim email antar server",
+          "Menerjemahkan nama domain menjadi alamat IP",
+          "Meng-enkripsi data di jaringan",
+          "Mengatur kecepatan bandwidth"
+        ],
+        answer: 1
+      }
+    ];
+
+    // Render quiz
+    const quizArea = document.getElementById('quizArea');
+    function renderQuiz(){
+      quizArea.innerHTML = '';
+      quizData.forEach((item, idx)=>{
+        const qWrap = document.createElement('div');
+        qWrap.className = 'question';
+        qWrap.id = 'q'+idx;
+        qWrap.innerHTML = `
+          <h3>Soal ${idx+1}. <span style="font-weight:600;font-size:13px">${escapeHtml(item.q)}</span></h3>
+          <div class="options" role="radiogroup" aria-labelledby="q${idx}">
+          ${item.options.map((opt, i)=>`
+            <label class="option" role="radio" aria-checked="false">
+              <input type="radio" name="q${idx}" value="${i}" />
+              <div style="flex:1">${escapeHtml(opt)}</div>
+            </label>`).join('')}
+          </div>
+        `;
+        quizArea.appendChild(qWrap);
+      });
+    }
+
+    // utility: escape HTML
+    function escapeHtml(text){
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+    }
+
+    // initial render
+    renderQuiz();
+
+    // interactions
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultBox = document.getElementById('result');
+    const scoreBadge = document.getElementById('scoreBadge');
+
+    checkBtn.addEventListener('click', checkAnswers);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    function checkAnswers(){
+      let score = 0;
+      let total = quizData.length;
+      const details = [];
+
+      quizData.forEach((item, idx)=>{
+        const selected = document.querySelector('input[name="q'+idx+'"]:checked');
+        const qElem = document.getElementById('q'+idx);
+        // clear previous states
+        qElem.querySelectorAll('.option').forEach(el=>{
+          el.style.border = '1px solid rgba(255,255,255,0.02)';
+          el.style.background = 'transparent';
+          el.setAttribute('aria-checked','false');
+        });
+        if(selected){
+          const val = Number(selected.value);
+          const chosenLabel = selected.closest('.option');
+          if(val === item.answer){
+            // correct
+            score++;
+            chosenLabel.style.background = 'linear-gradient(90deg, rgba(148,179,209,0.14), rgba(108,139,168,0.08))';
+            chosenLabel.style.border = '1px solid rgba(148,179,209,0.18)';
+            chosenLabel.setAttribute('aria-checked','true');
+            details.push(`Soal ${idx+1}: Benar`);
+          } else {
+            // wrong -> mark chosen and correct
+            chosenLabel.style.background = 'linear-gradient(90deg, rgba(255,90,90,0.06), rgba(255,90,90,0.03))';
+            chosenLabel.style.border = '1px solid rgba(255,90,90,0.12)';
+            chosenLabel.setAttribute('aria-checked','true');
+            details.push(`Soal ${idx+1}: Salah (jawaban benar: "${item.options[item.answer]}")`);
+            // highlight correct option
+            const opts = qElem.querySelectorAll('.option');
+            opts.forEach((optEl, oi)=>{
+              const inp = optEl.querySelector('input');
+              if(Number(inp.value) === item.answer){
+                optEl.style.background = 'linear-gradient(90deg, rgba(148,179,209,0.14), rgba(108,139,168,0.08))';
+                optEl.style.border = '1px solid rgba(148,179,209,0.18)';
+              }
+            });
+          }
+        } else {
+          // no answer selected
+          details.push(`Soal ${idx+1}: Tidak dijawab (jawaban benar: "${item.options[item.answer]}")`);
+          // highlight correct
+          const opts = qElem.querySelectorAll('.option');
+          opts.forEach((optEl, oi)=>{
+            const inp = optEl.querySelector('input');
+            if(Number(inp.value) === item.answer){
+              optEl.style.background = 'linear-gradient(90deg, rgba(148,179,209,0.14), rgba(108,139,168,0.08))';
+              optEl.style.border = '1px solid rgba(148,179,209,0.18)';
+            }
+          });
+        }
+      });
+
+      scoreBadge.textContent = `Skor: ${score}/${total}`;
+      resultBox.hidden = false;
+      resultBox.innerHTML = `<strong>Skor kamu: ${score}/${total}</strong><br><br>${details.map(d=>escapeHtml(d)).join('<br>')}`;
+
+      // smooth scroll to result on smaller screens
+      if(window.innerWidth < 980){
+        resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }
+
+    function resetQuiz(){
+      // remove selections and states
+      quizData.forEach((_, idx)=>{
+        const inputs = document.querySelectorAll('input[name="q'+idx+'"]');
+        inputs.forEach(i=>i.checked=false);
+        const qElem = document.getElementById('q'+idx);
+        qElem.querySelectorAll('.option').forEach(el=>{
+          el.style.border = '1px solid rgba(255,255,255,0.02)';
+          el.style.background = 'transparent';
+          el.setAttribute('aria-checked','false');
+        });
+      });
+      scoreBadge.textContent = `Skor: 0/${quizData.length}`;
+      resultBox.hidden = true;
+      resultBox.innerHTML = '';
+      // little feedback animation
+      resetBtn.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}], {duration:360, easing:'cubic-bezier(.2,.9,.25,1)'});
+    }
+
+    // reveal on scroll: lazy animation for .reveal elements
+    const revealItems = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.12});
+    revealItems.forEach(i=>io.observe(i));
+
+    // Improve keyboard accessibility for option labels (space/enter to check)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === ' ' || e.key === 'Enter'){
+        const active = document.activeElement;
+        if(active && active.classList && active.classList.contains('option')){
+          e.preventDefault();
+          const inp = active.querySelector('input');
+          if(inp) inp.checked = true;
+        }
+      }
+    });
+
+    // Make option clicking toggle radio (ensure label click sets radio)
+    document.addEventListener('click', (e)=>{
+      const label = e.target.closest('.option');
+      if(label){
+        const inp = label.querySelector('input');
+        if(inp){
+          inp.checked = true;
+        }
+      }
+    });
+
+    // Ensure smooth scrolling for anchor links with offset for sticky sidebar top
+    const headerOffset = 24;
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const targetId = this.getAttribute('href').substring(1);
+        const target = document.getElementById(targetId);
+        if(target){
+          e.preventDefault();
+          const rect = target.getBoundingClientRect();
+          const absoluteY = window.pageYOffset + rect.top - headerOffset - 8;
+          window.scrollTo({top:absoluteY, behavior:'smooth'});
+        }
+      });
+    });
+
+    // small accessibility improvements: announce when quiz ready
+    window.addEventListener('load', ()=>{
+      document.getElementById('mainContent').setAttribute('tabindex','-1');
+    });
+
+    // End of script
+  </script>
+</body>
+</html>
